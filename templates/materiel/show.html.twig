@@ -2,6 +2,14 @@
 
 {% block title %}{{ materiel.nom }}{% endblock %}
 
+{% block actions %}
+    <a class="btn btn-light" href="{{ path('materiel_edit', {id: materiel.id}) }}">Modifier</a>
+    <form method="post" action="{{ path('materiel_delete', {id: materiel.id}) }}" onsubmit="return confirm('Supprimer définitivement ce matériel ?')">
+        <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ materiel.id) }}">
+        <button class="btn btn-outline-light">Supprimer</button>
+    </form>
+{% endblock %}
+
 {% block body %}
     <p><a href="{{ path('materiel_index') }}">&larr; Tout le parc</a></p>
 

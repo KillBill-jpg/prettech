@@ -2,6 +2,10 @@
 
 {% block title %}Matériels par catégorie{% endblock %}
 
+{% block actions %}
+    <a class="btn btn-light" href="{{ path('categorie_new') }}">Nouvelle catégorie</a>
+{% endblock %}
+
 {% block body %}
     <div class="row g-3">
         {% for categorie in categories %}
