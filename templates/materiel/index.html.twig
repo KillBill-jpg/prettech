@@ -13,7 +13,7 @@
                             {{ include('materiel/_badge_etat.html.twig', {etat: materiel.etat}) }}
                         </div>
                         <h2 class="h6">{{ materiel.nom }}</h2>
-                        <p class="small text-muted mb-0">{{ materiel.categorie }}</p>
+                        <p class="small text-muted mb-0">{{ materiel.categorie.libelle }}</p>
                     </div>
                     <div class="card-footer bg-white border-0 pt-0">
                         <a href="{{ path('materiel_show', {id: materiel.id}) }}">Voir la fiche</a>
