@@ -5,6 +5,32 @@
 {% block body %}
     <h1>Matériels</h1>
 
+    <form method="get" action="{{ path('materiel_index') }}" class="row g-2 mb-3">
+        <div class="col-md-3">
+            <select name="categorie" class="form-select" aria-label="Catégorie">
+                <option value="">Toutes les catégories</option>
+                {% for categorie in categories %}
+                    <option value="{{ categorie.id }}" {{ filtres.categorie == categorie.id ? 'selected' }}>{{ categorie.libelle }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="etat" class="form-select" aria-label="État">
+                <option value="">Tous les états</option>
+                {% for libelle, etat in etats %}
+                    <option value="{{ etat }}" {{ filtres.etat == etat ? 'selected' }}>{{ libelle }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <input type="search" name="q" value="{{ filtres.q }}" class="form-control" placeholder="Nom, référence ou description" aria-label="Mot-clé">
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary">Filtrer</button>
+            <a class="btn btn-link" href="{{ path('materiel_index') }}">Effacer</a>
+        </div>
+    </form>
+
     <table class="table table-hover align-middle">
         <thead>
             <tr>

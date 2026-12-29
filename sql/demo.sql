@@ -2,6 +2,8 @@
 -- Attention : vide les tables avant de les remplir.
 SET NAMES utf8mb4;
 
+DELETE FROM emprunt;
+DELETE FROM emprunteur;
 DELETE FROM materiel;
 DELETE FROM categorie;
 
@@ -20,3 +22,18 @@ INSERT INTO materiel (id, categorie_id, reference, nom, description, date_achat,
 (6, 3, 'VID-001', 'Epson EB-W52', 'Vidéoprojecteur WXGA', '2021-11-20', 480.00, 'hors_service'),
 (7, 3, 'VID-002', 'BenQ MH560', 'Vidéoprojecteur Full HD', '2024-10-05', 560.00, 'en_service'),
 (8, 4, 'RES-001', 'Kit réseau Cisco', 'Un routeur, un switch et des câbles RJ45', '2024-01-08', 350.00, 'en_service');
+
+INSERT INTO emprunteur (id, nom, prenom, email) VALUES
+(1, 'Martin', 'Léa', 'lea.martin@example.com'),
+(2, 'Diallo', 'Moussa', 'moussa.diallo@example.com'),
+(3, 'Nguyen', 'Claire', 'claire.nguyen@example.com');
+
+-- Dates calculées à partir du jour d'import : il y a toujours des retards à montrer.
+INSERT INTO emprunt (id, materiel_id, emprunteur_id, date_emprunt, date_retour_prevue, date_retour) VALUES
+-- rendu
+(1, 1, 1, DATE_SUB(CURDATE(), INTERVAL 30 DAY), DATE_SUB(CURDATE(), INTERVAL 20 DAY), DATE_SUB(CURDATE(), INTERVAL 21 DAY)),
+-- en cours
+(2, 3, 2, DATE_SUB(CURDATE(), INTERVAL 2 DAY), DATE_ADD(CURDATE(), INTERVAL 5 DAY), NULL),
+-- en retard
+(3, 4, 1, DATE_SUB(CURDATE(), INTERVAL 15 DAY), DATE_SUB(CURDATE(), INTERVAL 8 DAY), NULL),
+(4, 8, 3, DATE_SUB(CURDATE(), INTERVAL 10 DAY), DATE_SUB(CURDATE(), INTERVAL 1 DAY), NULL);
