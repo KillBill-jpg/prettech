@@ -1,31 +1,20 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Catégories{% endblock %}
+{% block title %}Matériels par catégorie{% endblock %}
 
 {% block body %}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1>Catégories</h1>
-        <a class="btn btn-success" href="{{ path('categorie_new') }}">Ajouter une catégorie</a>
+    <div class="row g-3">
+        {% for categorie in categories %}
+            <div class="col-sm-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <div class="card-body">
+                        <p class="display-6 mb-1">{{ categorie.nombre }}</p>
+                        <p class="text-muted mb-0">{{ categorie.libelle }}</p>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-center text-muted py-5">Aucune catégorie à afficher.</p>
+        {% endfor %}
     </div>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Libellé</th>
-                <th>Nombre de matériels</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for categorie in categories %}
-                <tr>
-                    <td>{{ categorie.libelle }}</td>
-                    <td>{{ categorie.nombre }}</td>
-                </tr>
-            {% else %}
-                <tr>
-                    <td colspan="2" class="text-center text-muted">Aucune catégorie à afficher.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
 {% endblock %}

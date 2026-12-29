@@ -1,17 +1,19 @@
-set names utf8mb4;
+-- Jeu de données de démonstration.
+-- Attention : vide les tables avant de les remplir.
+SET NAMES utf8mb4;
 
-delete from emprunt;
-delete from emprunteur;
-delete from materiel;
-delete from categorie;
+DELETE FROM emprunt;
+DELETE FROM emprunteur;
+DELETE FROM materiel;
+DELETE FROM categorie;
 
-insert into categorie (id, libelle) values
+INSERT INTO categorie (id, libelle) VALUES
 (1, 'Portables'),
 (2, 'Prise de vue'),
 (3, 'Projection'),
 (4, 'Réseau');
 
-insert into materiel (id, categorie_id, reference, nom, description, date_achat, valeur, etat) values
+INSERT INTO materiel (id, categorie_id, reference, nom, description, date_achat, valeur, etat) VALUES
 (1, 1, 'ORD-01', 'MacBook Air M2', 'Portable 13 pouces pour le montage et le développement', '2024-10-14', 1099.00, 'en_service'),
 (2, 1, 'ORD-02', 'Asus VivoBook 15', 'Portable 15 pouces, 16 Go de RAM', '2025-01-20', 649.00, 'en_service'),
 (3, 1, 'ORD-03', 'Acer Aspire 5', 'Portable 15 pouces, clavier à remplacer', '2022-09-05', 579.00, 'en_reparation'),
@@ -22,13 +24,19 @@ insert into materiel (id, categorie_id, reference, nom, description, date_achat,
 (8, 4, 'RSX-01', 'Kit TP-Link Omada', 'Un switch 8 ports, une borne Wi-Fi et des câbles', '2024-12-02', 280.00, 'en_service'),
 (9, 4, 'RSX-02', 'Kit MikroTik', 'Un routeur hAP et un testeur de câbles', '2025-03-24', 195.00, 'en_service');
 
-insert into emprunteur (id, nom, prenom, email) values
-(1, 'Martin', 'Léa', 'lea.martin@example.com'),
-(2, 'Diallo', 'Moussa', 'moussa.diallo@example.com'),
-(3, 'Nguyen', 'Claire', 'claire.nguyen@example.com');
+INSERT INTO emprunteur (id, nom, prenom, email) VALUES
+(1, 'Benoît', 'Inès', 'ines.benoit@example.com'),
+(2, 'Ferreira', 'Hugo', 'hugo.ferreira@example.com'),
+(3, 'Traoré', 'Awa', 'awa.traore@example.com'),
+(4, 'Lemaire', 'Paul', 'paul.lemaire@example.com');
 
-insert into emprunt (id, materiel_id, emprunteur_id, date_emprunt, date_retour_prevue, date_retour) values
-(1, 1, 1, date_sub(curdate(), interval 30 day), date_sub(curdate(), interval 20 day), date_sub(curdate(), interval 21 day)),
-(2, 3, 2, date_sub(curdate(), interval 2 day), date_add(curdate(), interval 5 day), null),
-(3, 4, 1, date_sub(curdate(), interval 15 day), date_sub(curdate(), interval 8 day), null),
-(4, 8, 3, date_sub(curdate(), interval 10 day), date_sub(curdate(), interval 1 day), null);
+-- Dates calculées à partir du jour d'import : il y a toujours des retards à montrer.
+INSERT INTO emprunt (id, materiel_id, emprunteur_id, date_emprunt, date_retour_prevue, date_retour) VALUES
+-- rendus
+(1, 1, 3, DATE_SUB(CURDATE(), INTERVAL 40 DAY), DATE_SUB(CURDATE(), INTERVAL 33 DAY), DATE_SUB(CURDATE(), INTERVAL 34 DAY)),
+(2, 6, 4, DATE_SUB(CURDATE(), INTERVAL 12 DAY), DATE_SUB(CURDATE(), INTERVAL 9 DAY), DATE_SUB(CURDATE(), INTERVAL 9 DAY)),
+-- en cours
+(3, 2, 1, DATE_SUB(CURDATE(), INTERVAL 3 DAY), DATE_ADD(CURDATE(), INTERVAL 4 DAY), NULL),
+-- en retard
+(4, 5, 2, DATE_SUB(CURDATE(), INTERVAL 18 DAY), DATE_SUB(CURDATE(), INTERVAL 11 DAY), NULL),
+(5, 8, 4, DATE_SUB(CURDATE(), INTERVAL 9 DAY), DATE_SUB(CURDATE(), INTERVAL 2 DAY), NULL);
