@@ -20,7 +20,7 @@ composer install
 Créer un fichier `.env.local` à la racine et adapter l'utilisateur, le mot de passe et la version de MySQL :
 
 ```dotenv
-DATABASE_URL="mysql://root:motdepasse@127.0.0.1:3306/prettech?serverVersion=8.0.32&charset=utf8mb4"
+DATABASE_URL="mysql://root:@127.0.0.1:3306/prettech?serverVersion=10.4.32-MariaDB&charset=utf8mb4"
 ```
 
 Créer la base puis les tables :
