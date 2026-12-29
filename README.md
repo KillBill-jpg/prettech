@@ -12,7 +12,7 @@ Application Symfony 8 de gestion du prêt de matériel de l'école.
 ## Installation
 
 ```bash
-git clone <url-du-depot> prettech
+git clone https://github.com/KillBill-jpg/prettech.git prettech
 cd prettech
 composer install
 ```
