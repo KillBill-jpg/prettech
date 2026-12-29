@@ -33,6 +33,12 @@
                             <a class="nav-link {{ route starts with 'categorie_' ? 'active' }}" href="{{ path('categorie_index') }}">Catégories</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link {{ route starts with 'emprunteur_' ? 'active' }}" href="{{ path('emprunteur_index') }}">Emprunteurs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ route in ['emprunt_index', 'emprunt_new'] ? 'active' }}" href="{{ path('emprunt_index') }}">Emprunts</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link {{ route == 'emprunt_retards' ? 'active' }}" href="{{ path('emprunt_retards') }}">Retards</a>
                         </li>
                     </ul>
@@ -41,6 +47,13 @@
         </nav>
 
         <main class="container">
+            {# Messages flash : le type (success, danger) donne la couleur de l'alerte #}
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ type }}">{{ message }}</div>
+                {% endfor %}
+            {% endfor %}
+
             {% block body %}{% endblock %}
         </main>
     </body>

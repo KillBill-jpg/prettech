@@ -6,6 +6,7 @@ use App\Repository\EmpruntRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: EmpruntRepository::class)]
 class Emprunt
@@ -37,6 +38,33 @@ class Emprunt
     // null tant que le matériel n'est pas rendu
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $dateRetour = null;
+
+    public function __construct()
+    {
+        $this->dateEmprunt = new \DateTimeImmutable('today');
+    }
+
+    // Règles métier : appelée automatiquement quand le formulaire est validé.
+    // Seul l'enregistrement d'un emprunt passe par un formulaire, pas le retour.
+    #[Assert\Callback]
+    public function verifierDisponibilite(ExecutionContextInterface $context): void
+    {
+        if ($this->materiel === null) {
+            return;
+        }
+
+        if ($this->materiel->getEtat() !== 'en_service') {
+            $context->buildViolation('Ce matériel est en réparation ou hors service.')
+                ->atPath('materiel')
+                ->addViolation();
+        }
+
+        if ($this->materiel->isEmprunte()) {
+            $context->buildViolation('Ce matériel est déjà emprunté et non rendu.')
+                ->atPath('materiel')
+                ->addViolation();
+        }
+    }
 
     public function getId(): ?int
     {

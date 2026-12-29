@@ -1,4 +1,4 @@
-# PrêtTech
+# Prettech
 
 Application Symfony 8 de gestion du prêt de matériel de l'école.
 
@@ -12,7 +12,7 @@ Application Symfony 8 de gestion du prêt de matériel de l'école.
 ## Installation
 
 ```bash
-git clone https://github.com/KillBill-jpg/prettech.git prettech
+git clone <url-du-depot> prettech
 cd prettech
 composer install
 ```
@@ -20,7 +20,7 @@ composer install
 Créer un fichier `.env.local` à la racine et adapter l'utilisateur, le mot de passe et la version de MySQL :
 
 ```dotenv
-DATABASE_URL="mysql://root:@127.0.0.1:3306/prettech?serverVersion=10.4.32-MariaDB&charset=utf8mb4"
+DATABASE_URL="mysql://root:motdepasse@127.0.0.1:3306/prettech?serverVersion=8.0.32&charset=utf8mb4"
 ```
 
 Créer la base puis les tables :
@@ -52,3 +52,17 @@ L'application répond sur http://127.0.0.1:8000.
 php bin/console debug:router
 php bin/console doctrine:schema:validate
 ```
+
+## Fonctionnalités
+
+- Matériels : liste filtrable (catégorie, état, mot-clé), fiche, ajout, modification, suppression
+- Catégories : liste avec le nombre de matériels, ajout
+- Emprunteurs : liste, ajout
+- Emprunts : liste, enregistrement, retour, page des retards
+
+## Règles métier
+
+- Un matériel déjà emprunté et non rendu ne peut pas être emprunté à nouveau.
+- Un matériel en réparation ou hors service ne peut pas être emprunté.
+- La date de retour prévue est postérieure à la date d'emprunt.
+- Un matériel qui possède des emprunts ne peut pas être supprimé.

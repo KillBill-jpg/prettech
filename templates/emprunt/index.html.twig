@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Emprunts{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Emprunts</h1>
+        <a class="btn btn-success" href="{{ path('emprunt_new') }}">Enregistrer un emprunt</a>
+    </div>
+
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Matériel</th>
+                <th>Emprunteur</th>
+                <th>Emprunté le</th>
+                <th>Retour prévu le</th>
+                <th>Rendu le</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emprunt in emprunts %}
+                <tr>
+                    <td><a href="{{ path('materiel_show', {id: emprunt.materiel.id}) }}">{{ emprunt.materiel.nom }}</a></td>
+                    <td>{{ emprunt.emprunteur.nomComplet }}</td>
+                    <td>{{ emprunt.dateEmprunt|date('d/m/Y') }}</td>
+                    <td>{{ emprunt.dateRetourPrevue|date('d/m/Y') }}</td>
+                    <td>
+                        {% if emprunt.dateRetour %}
+                            {{ emprunt.dateRetour|date('d/m/Y') }}
+                        {% else %}
+                            <form method="post" action="{{ path('emprunt_retour', {id: emprunt.id}) }}" onsubmit="return confirm('Confirmer le retour de ce matériel ?')">
+                                <input type="hidden" name="_token" value="{{ csrf_token('retour' ~ emprunt.id) }}">
+                                <button class="btn btn-sm btn-primary">Déclarer le retour</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">Aucun emprunt à afficher.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

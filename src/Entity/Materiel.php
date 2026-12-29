@@ -160,4 +160,21 @@ class Materiel
     {
         return $this->emprunts;
     }
+
+    // Vrai si un emprunt de ce matériel n'est pas encore rendu
+    public function isEmprunte(): bool
+    {
+        foreach ($this->emprunts as $emprunt) {
+            if ($emprunt->getDateRetour() === null) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function isDisponible(): bool
+    {
+        return $this->etat === 'en_service' && !$this->isEmprunte();
+    }
 }

@@ -22,5 +22,13 @@
         <dd class="col-sm-9">{{ materiel.valeur ? materiel.valeur|number_format(2, ',', ' ') ~ ' €' : 'Non renseignée' }}</dd>
     </dl>
 
-    <a class="btn btn-secondary" href="{{ path('materiel_index') }}">Retour à la liste</a>
+    <div class="d-flex gap-2">
+        <a class="btn btn-secondary" href="{{ path('materiel_index') }}">Retour à la liste</a>
+        <a class="btn btn-primary" href="{{ path('materiel_edit', {id: materiel.id}) }}">Modifier</a>
+
+        <form method="post" action="{{ path('materiel_delete', {id: materiel.id}) }}" onsubmit="return confirm('Supprimer définitivement ce matériel ?')">
+            <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ materiel.id) }}">
+            <button class="btn btn-danger">Supprimer</button>
+        </form>
+    </div>
 {% endblock %}
