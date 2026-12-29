@@ -6,20 +6,21 @@ delete from materiel;
 delete from categorie;
 
 insert into categorie (id, libelle) values
-(1, 'Ordinateurs portables'),
-(2, 'Caméras'),
-(3, 'Vidéoprojecteurs'),
-(4, 'Kits réseau');
+(1, 'Portables'),
+(2, 'Prise de vue'),
+(3, 'Projection'),
+(4, 'Réseau');
 
 insert into materiel (id, categorie_id, reference, nom, description, date_achat, valeur, etat) values
-(1, 1, 'PC-001', 'Dell Latitude 5440', 'Ordinateur portable 14 pouces, 16 Go de RAM', '2025-09-01', 1150.00, 'en_service'),
-(2, 1, 'PC-002', 'Lenovo ThinkPad E14', 'Ordinateur portable 14 pouces, 8 Go de RAM', '2024-09-10', 890.00, 'en_reparation'),
-(3, 1, 'PC-003', 'HP ProBook 450', 'Ordinateur portable 15 pouces, 16 Go de RAM', '2025-09-01', 990.00, 'en_service'),
-(4, 2, 'CAM-001', 'Canon EOS M50', 'Appareil photo et caméra 4K', '2023-02-15', 620.00, 'en_service'),
-(5, 2, 'CAM-002', 'Sony ZV-1', 'Caméra compacte pour vidéo', '2024-03-12', 700.00, 'en_service'),
-(6, 3, 'VID-001', 'Epson EB-W52', 'Vidéoprojecteur WXGA', '2021-11-20', 480.00, 'hors_service'),
-(7, 3, 'VID-002', 'BenQ MH560', 'Vidéoprojecteur Full HD', '2024-10-05', 560.00, 'en_service'),
-(8, 4, 'RES-001', 'Kit réseau Cisco', 'Un routeur, un switch et des câbles RJ45', '2024-01-08', 350.00, 'en_service');
+(1, 1, 'ORD-01', 'MacBook Air M2', 'Portable 13 pouces pour le montage et le développement', '2024-10-14', 1099.00, 'en_service'),
+(2, 1, 'ORD-02', 'Asus VivoBook 15', 'Portable 15 pouces, 16 Go de RAM', '2025-01-20', 649.00, 'en_service'),
+(3, 1, 'ORD-03', 'Acer Aspire 5', 'Portable 15 pouces, clavier à remplacer', '2022-09-05', 579.00, 'en_reparation'),
+(4, 2, 'VUE-01', 'Panasonic Lumix G100', 'Appareil hybride pour photo et vidéo', '2023-04-18', 599.00, 'en_service'),
+(5, 2, 'VUE-02', 'GoPro Hero 12', 'Caméra d''action étanche avec trépied', '2024-05-27', 429.00, 'en_service'),
+(6, 3, 'PRO-01', 'Optoma HD146X', 'Projecteur Full HD pour les salles de cours', '2023-11-06', 540.00, 'en_service'),
+(7, 3, 'PRO-02', 'ViewSonic PA503S', 'Projecteur d''appoint, lampe grillée', '2020-02-11', 329.00, 'hors_service'),
+(8, 4, 'RSX-01', 'Kit TP-Link Omada', 'Un switch 8 ports, une borne Wi-Fi et des câbles', '2024-12-02', 280.00, 'en_service'),
+(9, 4, 'RSX-02', 'Kit MikroTik', 'Un routeur hAP et un testeur de câbles', '2025-03-24', 195.00, 'en_service');
 
 insert into emprunteur (id, nom, prenom, email) values
 (1, 'Martin', 'Léa', 'lea.martin@example.com'),
