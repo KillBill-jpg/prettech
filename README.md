@@ -1,6 +1,6 @@
 # Prettech
 
-Application Symfony 8 de gestion du prêt de matériel de l'école.
+Application Symfony 8 de gestion du prêt de matériel de l'école, réalisé à par Rayan BENNACEUR, à l'aide de l'IA.
 
 ## Prérequis
 
