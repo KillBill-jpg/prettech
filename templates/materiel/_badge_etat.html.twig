@@ -1,0 +1,5 @@
+{# Attend une variable "etat" #}
+{% set couleurs = {en_service: 'success', en_reparation: 'warning', hors_service: 'danger'} %}
+{% set libelles = {en_service: 'En service', en_reparation: 'En réparation', hors_service: 'Hors service'} %}
+
+<span class="badge text-bg-{{ couleurs[etat] ?? 'secondary' }}">{{ libelles[etat] ?? etat }}</span>
