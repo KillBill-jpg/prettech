@@ -3,32 +3,41 @@
 {% block title %}{{ materiel.nom }}{% endblock %}
 
 {% block body %}
-    <h1>{{ materiel.nom }} {{ include('materiel/_badge_etat.html.twig', {etat: materiel.etat}) }}</h1>
+    <p><a href="{{ path('materiel_index') }}">&larr; Tout le parc</a></p>
 
-    <dl class="row">
-        <dt class="col-sm-3">Référence</dt>
-        <dd class="col-sm-9">{{ materiel.reference }}</dd>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5">Description</h2>
+                    <p class="mb-0">{{ materiel.description ?: 'Non renseignée' }}</p>
+                </div>
+            </div>
+        </div>
 
-        <dt class="col-sm-3">Catégorie</dt>
-        <dd class="col-sm-9">{{ materiel.categorie.libelle }}</dd>
-
-        <dt class="col-sm-3">Description</dt>
-        <dd class="col-sm-9">{{ materiel.description ?: 'Non renseignée' }}</dd>
-
-        <dt class="col-sm-3">Date d'achat</dt>
-        <dd class="col-sm-9">{{ materiel.dateAchat ? materiel.dateAchat|date('d/m/Y') : 'Non renseignée' }}</dd>
-
-        <dt class="col-sm-3">Valeur</dt>
-        <dd class="col-sm-9">{{ materiel.valeur ? materiel.valeur|number_format(2, ',', ' ') ~ ' €' : 'Non renseignée' }}</dd>
-    </dl>
-
-    <div class="d-flex gap-2">
-        <a class="btn btn-secondary" href="{{ path('materiel_index') }}">Retour à la liste</a>
-        <a class="btn btn-primary" href="{{ path('materiel_edit', {id: materiel.id}) }}">Modifier</a>
-
-        <form method="post" action="{{ path('materiel_delete', {id: materiel.id}) }}" onsubmit="return confirm('Supprimer définitivement ce matériel ?')">
-            <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ materiel.id) }}">
-            <button class="btn btn-danger">Supprimer</button>
-        </form>
+        <div class="col-lg-5">
+            <ul class="list-group shadow-sm">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span class="text-muted">État</span>
+                    {{ include('materiel/_badge_etat.html.twig', {etat: materiel.etat}) }}
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Référence</span>
+                    <span>{{ materiel.reference }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Catégorie</span>
+                    <span>{{ materiel.categorie }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Acheté le</span>
+                    <span>{{ materiel.dateAchat ? materiel.dateAchat|date('d/m/Y') : 'Non renseigné' }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Valeur</span>
+                    <span>{{ materiel.valeur ? materiel.valeur|number_format(2, ',', ' ') ~ ' €' : 'Non renseignée' }}</span>
+                </li>
+            </ul>
+        </div>
     </div>
 {% endblock %}

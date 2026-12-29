@@ -1,65 +1,27 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Matériels{% endblock %}
+{% block title %}Parc de matériel{% endblock %}
 
 {% block body %}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1>Matériels</h1>
-        <a class="btn btn-success" href="{{ path('materiel_new') }}">Ajouter un matériel</a>
+    <div class="row g-3">
+        {% for materiel in materiels %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <small class="text-muted">{{ materiel.reference }}</small>
+                            {{ include('materiel/_badge_etat.html.twig', {etat: materiel.etat}) }}
+                        </div>
+                        <h2 class="h6">{{ materiel.nom }}</h2>
+                        <p class="small text-muted mb-0">{{ materiel.categorie }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 pt-0">
+                        <a href="{{ path('materiel_show', {id: materiel.id}) }}">Voir la fiche</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-center text-muted py-5">Aucun matériel à afficher.</p>
+        {% endfor %}
     </div>
-
-    <form method="get" action="{{ path('materiel_index') }}" class="row g-2 mb-3">
-        <div class="col-md-3">
-            <select name="categorie" class="form-select" aria-label="Catégorie">
-                <option value="">Toutes les catégories</option>
-                {% for categorie in categories %}
-                    <option value="{{ categorie.id }}" {{ filtres.categorie == categorie.id ? 'selected' }}>{{ categorie.libelle }}</option>
-                {% endfor %}
-            </select>
-        </div>
-        <div class="col-md-3">
-            <select name="etat" class="form-select" aria-label="État">
-                <option value="">Tous les états</option>
-                {% for libelle, etat in etats %}
-                    <option value="{{ etat }}" {{ filtres.etat == etat ? 'selected' }}>{{ libelle }}</option>
-                {% endfor %}
-            </select>
-        </div>
-        <div class="col-md-3">
-            <input type="search" name="q" value="{{ filtres.q }}" class="form-control" placeholder="Nom, référence ou description" aria-label="Mot-clé">
-        </div>
-        <div class="col-md-3">
-            <button class="btn btn-primary">Filtrer</button>
-            <a class="btn btn-link" href="{{ path('materiel_index') }}">Effacer</a>
-        </div>
-    </form>
-
-    <table class="table table-hover align-middle">
-        <thead>
-            <tr>
-                <th>Référence</th>
-                <th>Nom</th>
-                <th>Catégorie</th>
-                <th>État</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for materiel in materiels %}
-                <tr>
-                    <td>{{ materiel.reference }}</td>
-                    <td>{{ materiel.nom }}</td>
-                    <td>{{ materiel.categorie.libelle }}</td>
-                    <td>{{ include('materiel/_badge_etat.html.twig', {etat: materiel.etat}) }}</td>
-                    <td class="text-end">
-                        <a class="btn btn-sm btn-outline-primary" href="{{ path('materiel_show', {id: materiel.id}) }}">Voir</a>
-                    </td>
-                </tr>
-            {% else %}
-                <tr>
-                    <td colspan="5" class="text-center text-muted">Aucun matériel à afficher.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
 {% endblock %}

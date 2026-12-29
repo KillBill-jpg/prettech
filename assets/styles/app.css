@@ -1,1 +1,41 @@
-/* Le style vient de Bootstrap (CDN). */
+/* Couleurs du site : à modifier ici */
+:root {
+    --vert: #1f6f5c;
+    --vert-fonce: #16503f;
+    --fond: #eef3f1;
+}
+
+body {
+    background-color: var(--fond);
+}
+
+/* Barre de navigation */
+.navbar-brand,
+.nav-pills .nav-link {
+    color: var(--vert-fonce);
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--vert);
+    color: white;
+}
+
+/* Bandeau de titre, sous le menu */
+.bandeau {
+    background-color: var(--vert);
+    color: white;
+}
+
+/* Boutons Bootstrap aux couleurs du site */
+.btn-primary {
+    --bs-btn-bg: var(--vert);
+    --bs-btn-border-color: var(--vert);
+    --bs-btn-hover-bg: var(--vert-fonce);
+    --bs-btn-hover-border-color: var(--vert-fonce);
+    --bs-btn-active-bg: var(--vert-fonce);
+    --bs-btn-active-border-color: var(--vert-fonce);
+}
+
+main a:not(.btn) {
+    color: var(--vert-fonce);
+}
